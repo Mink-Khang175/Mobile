@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">K234111EApp</string>
+    <string name="str_welcome">Xin chào K234111E</string>
+    <string name="str_clickme">Bấm tui đi!</string>
+    <string name="str_login_title">Đăng nhập hệ thống</string>
+    <string name="str_username">Tên đăng nhập</string>
+    <string name="str_hint_username">Enter your username</string>
+    <string name="str_password">Password</string>
+    <string name="str_hint_password">Enter your password</string>
+    <string name="str_login">Login</string>
+    <string name="str_exit">Exit</string>
+    <string name="str_login_success">Login successful!!!!!!</string>
+    <string name="str_login_failed">Login failed!!!!!!</string>
+</resources>
