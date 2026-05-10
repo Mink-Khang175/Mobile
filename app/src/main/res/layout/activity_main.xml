@@ -8,17 +8,36 @@
     android:orientation="vertical"
     tools:context=".MainActivity" >
 
-    <TextView
-        android:id="@+id/textView"
+    <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="@string/str_welcome" />
-    <Button
-        android:onClick="click_me"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="@string/str_clickme"
-        >
+        android:layout_height="match_parent">
 
-    </Button>
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical" >
+
+            <TextView
+                android:id="@+id/textView"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/str_welcome" />
+
+            <Button
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:onClick="click_me"
+                android:text="@string/str_clickme">
+
+            </Button>
+
+            <Button
+                android:onClick="openCalculatorApp"
+                android:id="@+id/button2"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/str_open_calculator" />
+        </LinearLayout>
+    </ScrollView>
+
 </LinearLayout>

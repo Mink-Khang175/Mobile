@@ -2,4 +2,13 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+    <color name="calc_bg">#FF1E2230</color>
+    <color name="calc_panel">#FF23283A</color>
+    <color name="calc_button">#FF2E344A</color>
+    <color name="calc_button_alt">#FF313754</color>
+    <color name="calc_button_op">#FF3A3F5C</color>
+    <color name="calc_button_eq">#FFD3A7F2</color>
+    <color name="calc_text_primary">#FFF6F7FB</color>
+    <color name="calc_text_secondary">#FF9CA3B4</color>
 </resources>

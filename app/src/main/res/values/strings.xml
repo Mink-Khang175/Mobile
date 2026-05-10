@@ -11,4 +11,46 @@
     <string name="str_exit">Exit</string>
     <string name="str_login_success">Login successful!!!!!!</string>
     <string name="str_login_failed">Login failed!!!!!!</string>
+    <string name="str_open_calculator">Open Calculator App</string>
+    <string name="str_save_login">Save login information</string>
+    <string name="str_admin_right">Admin</string>
+    <string name="str_employee_right">Employee</string>
+    <string name="str_login_role">Login Role</string>
+
+    <string name="calc_title_standard">Standard</string>
+    <string name="calc_display_zero">0</string>
+    <string name="calc_menu">Menu</string>
+    <string name="calc_history">History</string>
+
+    <string name="calc_mem_mc">MC</string>
+    <string name="calc_mem_mr">MR</string>
+    <string name="calc_mem_mplus">M+</string>
+    <string name="calc_mem_mminus">M-</string>
+    <string name="calc_mem_ms">MS</string>
+    <string name="calc_mem_mv">Mv</string>
+
+    <string name="calc_btn_percent">%</string>
+    <string name="calc_btn_ce">CE</string>
+    <string name="calc_btn_c">C</string>
+    <string name="calc_btn_del">DEL</string>
+    <string name="calc_btn_reciprocal">1/x</string>
+    <string name="calc_btn_square">x^2</string>
+    <string name="calc_btn_sqrt">sqrt</string>
+    <string name="calc_btn_divide">/</string>
+    <string name="calc_btn_7">7</string>
+    <string name="calc_btn_8">8</string>
+    <string name="calc_btn_9">9</string>
+    <string name="calc_btn_multiply">x</string>
+    <string name="calc_btn_4">4</string>
+    <string name="calc_btn_5">5</string>
+    <string name="calc_btn_6">6</string>
+    <string name="calc_btn_minus">-</string>
+    <string name="calc_btn_1">1</string>
+    <string name="calc_btn_2">2</string>
+    <string name="calc_btn_3">3</string>
+    <string name="calc_btn_plus">+</string>
+    <string name="calc_btn_sign">+/-</string>
+    <string name="calc_btn_0">0</string>
+    <string name="calc_btn_dot">.</string>
+    <string name="calc_btn_equals">=</string>
 </resources>

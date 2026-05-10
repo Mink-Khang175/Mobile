@@ -1,0 +1,439 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/calc_bg"
+    tools:context=".CalculatorActivity">
+
+    <LinearLayout
+        android:id="@+id/top_bar"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="12dp"
+        android:layout_marginEnd="16dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <ImageButton
+            android:id="@+id/btn_menu"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:background="@android:color/transparent"
+            android:contentDescription="@string/calc_menu"
+            android:scaleType="center"
+            android:src="@android:drawable/ic_menu_sort_by_size"
+            android:tint="@color/calc_text_primary" />
+
+        <TextView
+            android:id="@+id/txt_title"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_weight="1"
+            android:text="@string/calc_title_standard"
+            android:textColor="@color/calc_text_primary"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <ImageButton
+            android:id="@+id/btn_history"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:background="@android:color/transparent"
+            android:contentDescription="@string/calc_history"
+            android:scaleType="center"
+            android:src="@android:drawable/ic_menu_recent_history"
+            android:tint="@color/calc_text_primary" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/txt_display"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="16dp"
+        android:layout_marginEnd="16dp"
+        android:gravity="end"
+        android:text="@string/calc_display_zero"
+        android:textColor="@color/calc_text_primary"
+        android:textSize="48sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/top_bar" />
+
+    <LinearLayout
+        android:id="@+id/memory_row"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="16dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/txt_display">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/calc_mem_mc"
+            android:textColor="@color/calc_text_secondary"
+            android:textSize="12sp" />
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/calc_mem_mr"
+            android:textColor="@color/calc_text_primary"
+            android:textSize="12sp" />
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/calc_mem_mplus"
+            android:textColor="@color/calc_text_primary"
+            android:textSize="12sp" />
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/calc_mem_mminus"
+            android:textColor="@color/calc_text_primary"
+            android:textSize="12sp" />
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/calc_mem_ms"
+            android:textColor="@color/calc_text_primary"
+            android:textSize="12sp" />
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/calc_mem_mv"
+            android:textColor="@color/calc_text_secondary"
+            android:textSize="12sp" />
+    </LinearLayout>
+
+    <GridLayout
+        android:id="@+id/keypad"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginStart="12dp"
+        android:layout_marginTop="10dp"
+        android:layout_marginEnd="12dp"
+        android:layout_marginBottom="12dp"
+        android:columnCount="4"
+        android:rowCount="6"
+        android:useDefaultMargins="false"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/memory_row">
+
+        <com.google.android.material.button.MaterialButton
+            style="@style/CalcButton"
+            android:id="@+id/btn_percent"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_margin="6dp"
+            android:text="@string/calc_btn_percent"
+            android:textColor="@color/calc_text_primary"
+            app:backgroundTint="@color/calc_button_op"
+            android:layout_columnWeight="1"
+            android:layout_rowWeight="1" />
+
+        <com.google.android.material.button.MaterialButton
+            style="@style/CalcButton"
+            android:id="@+id/btn_ce"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_margin="6dp"
+            android:text="@string/calc_btn_ce"
+            android:textColor="@color/calc_text_primary"
+            app:backgroundTint="@color/calc_button_op"
+            android:layout_columnWeight="1"
+            android:layout_rowWeight="1" />
+
+        <com.google.android.material.button.MaterialButton
+            style="@style/CalcButton"
+            android:id="@+id/btn_c"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_margin="6dp"
+            android:text="@string/calc_btn_c"
+            android:textColor="@color/calc_text_primary"
+            app:backgroundTint="@color/calc_button_op"
+            android:layout_columnWeight="1"
+            android:layout_rowWeight="1" />
+
+        <com.google.android.material.button.MaterialButton
+            style="@style/CalcButton"
+            android:id="@+id/btn_del"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_margin="6dp"
+            android:text="@string/calc_btn_del"
+            android:textColor="@color/calc_text_primary"
+            app:backgroundTint="@color/calc_button_op"
+            android:layout_columnWeight="1"
+            android:layout_rowWeight="1" />
+
+        <com.google.android.material.button.MaterialButton
+            style="@style/CalcButton"
+            android:id="@+id/btn_reciprocal"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_margin="6dp"
+            android:text="@string/calc_btn_reciprocal"
+            android:textColor="@color/calc_text_primary"
+            app:backgroundTint="@color/calc_button_alt"
+            android:layout_columnWeight="1"
+            android:layout_rowWeight="1" />
+
+        <com.google.android.material.button.MaterialButton
+            style="@style/CalcButton"
+            android:id="@+id/btn_square"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_margin="6dp"
+            android:text="@string/calc_btn_square"
+            android:textColor="@color/calc_text_primary"
+            app:backgroundTint="@color/calc_button_alt"
+            android:layout_columnWeight="1"
+            android:layout_rowWeight="1" />
+
+        <com.google.android.material.button.MaterialButton
+            style="@style/CalcButton"
+            android:id="@+id/btn_sqrt"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_margin="6dp"
+            android:text="@string/calc_btn_sqrt"
+            android:textColor="@color/calc_text_primary"
+            app:backgroundTint="@color/calc_button_alt"
+            android:layout_columnWeight="1"
+            android:layout_rowWeight="1" />
+
+        <com.google.android.material.button.MaterialButton
+            style="@style/CalcButton"
+            android:id="@+id/btn_divide"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_margin="6dp"
+            android:text="@string/calc_btn_divide"
+            android:textColor="@color/calc_text_primary"
+            app:backgroundTint="@color/calc_button_op"
+            android:layout_columnWeight="1"
+            android:layout_rowWeight="1" />
+
+        <com.google.android.material.button.MaterialButton
+            style="@style/CalcButton"
+            android:id="@+id/btn_7"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_margin="6dp"
+            android:text="@string/calc_btn_7"
+            android:textColor="@color/calc_text_primary"
+            app:backgroundTint="@color/calc_button"
+            android:layout_columnWeight="1"
+            android:layout_rowWeight="1" />
+
+        <com.google.android.material.button.MaterialButton
+            style="@style/CalcButton"
+            android:id="@+id/btn_8"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_margin="6dp"
+            android:text="@string/calc_btn_8"
+            android:textColor="@color/calc_text_primary"
+            app:backgroundTint="@color/calc_button"
+            android:layout_columnWeight="1"
+            android:layout_rowWeight="1" />
+
+        <com.google.android.material.button.MaterialButton
+            style="@style/CalcButton"
+            android:id="@+id/btn_9"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_margin="6dp"
+            android:text="@string/calc_btn_9"
+            android:textColor="@color/calc_text_primary"
+            app:backgroundTint="@color/calc_button"
+            android:layout_columnWeight="1"
+            android:layout_rowWeight="1" />
+
+        <com.google.android.material.button.MaterialButton
+            style="@style/CalcButton"
+            android:id="@+id/btn_multiply"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_margin="6dp"
+            android:text="@string/calc_btn_multiply"
+            android:textColor="@color/calc_text_primary"
+            app:backgroundTint="@color/calc_button_op"
+            android:layout_columnWeight="1"
+            android:layout_rowWeight="1" />
+
+        <com.google.android.material.button.MaterialButton
+            style="@style/CalcButton"
+            android:id="@+id/btn_4"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_margin="6dp"
+            android:text="@string/calc_btn_4"
+            android:textColor="@color/calc_text_primary"
+            app:backgroundTint="@color/calc_button"
+            android:layout_columnWeight="1"
+            android:layout_rowWeight="1" />
+
+        <com.google.android.material.button.MaterialButton
+            style="@style/CalcButton"
+            android:id="@+id/btn_5"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_margin="6dp"
+            android:text="@string/calc_btn_5"
+            android:textColor="@color/calc_text_primary"
+            app:backgroundTint="@color/calc_button"
+            android:layout_columnWeight="1"
+            android:layout_rowWeight="1" />
+
+        <com.google.android.material.button.MaterialButton
+            style="@style/CalcButton"
+            android:id="@+id/btn_6"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_margin="6dp"
+            android:text="@string/calc_btn_6"
+            android:textColor="@color/calc_text_primary"
+            app:backgroundTint="@color/calc_button"
+            android:layout_columnWeight="1"
+            android:layout_rowWeight="1" />
+
+        <com.google.android.material.button.MaterialButton
+            style="@style/CalcButton"
+            android:id="@+id/btn_minus"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_margin="6dp"
+            android:text="@string/calc_btn_minus"
+            android:textColor="@color/calc_text_primary"
+            app:backgroundTint="@color/calc_button_op"
+            android:layout_columnWeight="1"
+            android:layout_rowWeight="1" />
+
+        <com.google.android.material.button.MaterialButton
+            style="@style/CalcButton"
+            android:id="@+id/btn_1"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_margin="6dp"
+            android:text="@string/calc_btn_1"
+            android:textColor="@color/calc_text_primary"
+            app:backgroundTint="@color/calc_button"
+            android:layout_columnWeight="1"
+            android:layout_rowWeight="1" />
+
+        <com.google.android.material.button.MaterialButton
+            style="@style/CalcButton"
+            android:id="@+id/btn_2"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_margin="6dp"
+            android:text="@string/calc_btn_2"
+            android:textColor="@color/calc_text_primary"
+            app:backgroundTint="@color/calc_button"
+            android:layout_columnWeight="1"
+            android:layout_rowWeight="1" />
+
+        <com.google.android.material.button.MaterialButton
+            style="@style/CalcButton"
+            android:id="@+id/btn_3"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_margin="6dp"
+            android:text="@string/calc_btn_3"
+            android:textColor="@color/calc_text_primary"
+            app:backgroundTint="@color/calc_button"
+            android:layout_columnWeight="1"
+            android:layout_rowWeight="1" />
+
+        <com.google.android.material.button.MaterialButton
+            style="@style/CalcButton"
+            android:id="@+id/btn_plus"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_margin="6dp"
+            android:text="@string/calc_btn_plus"
+            android:textColor="@color/calc_text_primary"
+            app:backgroundTint="@color/calc_button_op"
+            android:layout_columnWeight="1"
+            android:layout_rowWeight="1" />
+
+        <com.google.android.material.button.MaterialButton
+            style="@style/CalcButton"
+            android:id="@+id/btn_sign"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_margin="6dp"
+            android:text="@string/calc_btn_sign"
+            android:textColor="@color/calc_text_primary"
+            app:backgroundTint="@color/calc_button_alt"
+            android:layout_columnWeight="1"
+            android:layout_rowWeight="1" />
+
+        <com.google.android.material.button.MaterialButton
+            style="@style/CalcButton"
+            android:id="@+id/btn_0"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_margin="6dp"
+            android:text="@string/calc_btn_0"
+            android:textColor="@color/calc_text_primary"
+            app:backgroundTint="@color/calc_button"
+            android:layout_columnWeight="1"
+            android:layout_rowWeight="1" />
+
+        <com.google.android.material.button.MaterialButton
+            style="@style/CalcButton"
+            android:id="@+id/btn_dot"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_margin="6dp"
+            android:text="@string/calc_btn_dot"
+            android:textColor="@color/calc_text_primary"
+            app:backgroundTint="@color/calc_button"
+            android:layout_columnWeight="1"
+            android:layout_rowWeight="1" />
+
+        <com.google.android.material.button.MaterialButton
+            style="@style/CalcButton"
+            android:id="@+id/btn_equals"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_margin="6dp"
+            android:text="@string/calc_btn_equals"
+            android:textColor="@color/black"
+            app:backgroundTint="@color/calc_button_eq"
+            android:layout_columnWeight="1"
+            android:layout_rowWeight="1" />
+    </GridLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
